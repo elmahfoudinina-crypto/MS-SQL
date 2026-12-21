@@ -13,11 +13,17 @@
 -- ------------------------------------------------------------
 
 -- 1. Affichez toutes les colonnes de tous les étudiants.
+SELECT *
+FROM students;
 
 -- 2. Affichez le nom et le bâtiment de chaque département.
+SELECT name,building
+FROM departments;
 
 -- 3. Affichez les 5 premiers étudiants (n'importe quelles 5 lignes suffisent pour l'instant).
-
+SELECT *
+FROM students
+LIMIT 5;
 
 -- ------------------------------------------------------------
 -- PARTIE 2 — Filtrer avec WHERE
@@ -25,11 +31,18 @@
 -- ------------------------------------------------------------
 
 -- 4. Listez les étudiants qui habitent à Madrid.
-
+SELECT first_name, last_name, email,city
+FROM students
+WHERE city = 'Madrid'
 -- 5. Listez les inscriptions avec une note de 8 ou plus.
-
+SELECT student_id, course_id, grade
+FROM enrollments
+WHERE grade <= 8;
 -- 6. Listez les étudiants inscrits en 2024 qui habitent à Barcelone.
-
+SELECT first_name,city,enrollment_year
+FROM students 
+WHERE enrollment_year = 2024
+AND city = 'Barcelone';
 
 -- ------------------------------------------------------------
 -- PARTIE 3 — Trier avec ORDER BY
@@ -38,10 +51,15 @@
 
 
 -- 7. Listez les cours triés par crédits, du plus élevé au plus bas.
+SELECT *
+FROM courses
+ORDER BY credits DESC;
 
 -- 8. Listez les étudiants triés par ville, puis par nom de famille.
-
--- ------------------------------------------------------------
+SELECT *
+FROM students
+ORDER BY city ASC , first_name ASC;
+-- -----------------------------------------------------------
 -- PARTIE 4 — Calculer
 -- Construire de nouvelles valeurs à partir des colonnes existantes.
 -- ------------------------------------------------------------
@@ -91,6 +109,8 @@
 
 -- 19. Listez chaque enseignant avec le nom de son département.
 --     Affichez first_name, last_name et le nom du département.
+SELECT department_id
+FROM 
 
 -- 20. Listez chaque cours avec le nom de famille de l'enseignant qui le donne.
 
